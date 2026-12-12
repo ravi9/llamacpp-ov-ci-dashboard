@@ -3061,5 +3061,22 @@
         "html_url": "https://github.com/ravi9/llamacpp-ov-ci-dashboard/actions/runs/48883472391/job/150330885472"
       }
     ]
+  },
+  {
+    "job": "CI (openvino)",
+    "status": "failure",
+    "sha": "5f109de26f168912bc1962f97f4867d4327e3559",
+    "upstream_sha": "8ea3a8cca4b68d767486c86d16d291d6884ffcd3",
+    "run_url": "https://github.com/ravi9/llamacpp-ov-ci-dashboard/actions/runs/49023042277",
+    "run_id": "49023042277",
+    "timestamp": "2026-12-12T20:34:20Z",
+    "jobs": [
+      {
+        "name": "openvino-windows-2022",
+        "conclusion": "failure",
+        "status": "completed",
+        "html_url": "https://github.com/ravi9/llamacpp-ov-ci-dashboard/actions/runs/49023042277/job/150788978822"
+      }
+    ]
   }
 ]
