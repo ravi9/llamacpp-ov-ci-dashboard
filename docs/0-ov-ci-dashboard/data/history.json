@@ -3112,5 +3112,22 @@
         "html_url": "https://github.com/ravi9/llamacpp-ov-ci-dashboard/actions/runs/49155690596/job/151212583465"
       }
     ]
+  },
+  {
+    "job": "CI (self-hosted OpenVINO backend)",
+    "status": "success",
+    "sha": "b9ee676b21b17e519d5ffd0d7886f211a9b3d128",
+    "upstream_sha": "261cd49cda06bcecb74380acc9c6565a22fd0a79",
+    "run_url": "https://github.com/ravi9/llamacpp-ov-ci-dashboard/actions/runs/49155693693",
+    "run_id": "49155693693",
+    "timestamp": "2026-12-13T19:50:03Z",
+    "jobs": [
+      {
+        "name": "gpu-openvino-low-perf",
+        "conclusion": "success",
+        "status": "completed",
+        "html_url": "https://github.com/ravi9/llamacpp-ov-ci-dashboard/actions/runs/49155693693/job/151212596210"
+      }
+    ]
   }
 ]
