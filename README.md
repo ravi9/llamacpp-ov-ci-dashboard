@@ -14,7 +14,7 @@ The dashboard shows the results of the `build-openvino.yml` and `ci-self-hosted-
 
 Every day at 5:00 AM PST (13:00 UTC), `.github/workflows/0-ov-ci-dash-fetch-upstream.yml` reads the runs from the GitHub API with `scripts/0-ov-ci-dashboard/fetch_upstream.py`, updates `docs/0-ov-ci-dashboard/data/upstream.json` and redeploys the page. The built-in `GITHUB_TOKEN` is enough; no personal access token is needed.
 
-To update the dashboard right away: Actions -> "[OV CI Dashboard] Fetch upstream OV CI status" -> **Run workflow** on `master`, or:
+To update the dashboard right away: Actions -> "[OV CI Dashboard] Fetch upstream OV CI status" -> **Run workflow** on `main`, or:
 
 ```bash
 gh workflow run 0-ov-ci-dash-fetch-upstream.yml --repo ravi9/llamacpp-ov-ci-dashboard
