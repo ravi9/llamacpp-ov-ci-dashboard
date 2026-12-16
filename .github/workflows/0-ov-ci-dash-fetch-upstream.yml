@@ -29,7 +29,7 @@ jobs:
       # Check out the branch tip: a run queued behind the pages concurrency group
       # must see data already pushed by the previous run.
       - name: Checkout this repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
 
@@ -48,10 +48,10 @@ jobs:
           git push
 
       - name: Upload dashboard folder as Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs/0-ov-ci-dashboard
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -10,11 +10,28 @@ Tracks the CI health of the [OpenVINO backend](https://github.com/ggml-org/llama
 
 ## How it works
 
-The dashboard shows the results of the `build-openvino.yml` and `ci-self-hosted-openvino.yml` runs that `ggml-org/llama.cpp` does itself. This repo runs no CI of its own.
+```mermaid
+flowchart LR
+    A["ggml-org/llama.cpp<br>OpenVINO CI runs<br>master + pull requests"]
+    B["Daily workflow<br>5:00 AM PST<br>fetch_upstream.py"]
+    C["data/upstream.json<br>90 days of runs"]
+    D["GitHub Pages<br>dashboard"]
+    A -->|GitHub API| B
+    B -->|commit| C
+    C -->|deploy| D
+```
 
-Every day at 5:00 AM PST (13:00 UTC), `.github/workflows/0-ov-ci-dash-fetch-upstream.yml` reads the runs from the GitHub API with `scripts/0-ov-ci-dashboard/fetch_upstream.py`, updates `docs/0-ov-ci-dashboard/data/upstream.json` and redeploys the page. The built-in `GITHUB_TOKEN` is enough; no personal access token is needed.
+- This repo runs no CI of its own. It only reads the results of upstream runs.
+- The built-in `GITHUB_TOKEN` is enough. No personal access token is needed.
 
-To update the dashboard right away: Actions -> "[OV CI Dashboard] Fetch upstream OV CI status" -> **Run workflow** on `main`, or:
+| Part | File |
+|---|---|
+| Daily workflow | `.github/workflows/0-ov-ci-dash-fetch-upstream.yml` |
+| Fetch script | `scripts/0-ov-ci-dashboard/fetch_upstream.py` |
+| Data | `docs/0-ov-ci-dashboard/data/upstream.json` |
+| Page | `docs/0-ov-ci-dashboard/` (`index.html`, `app.js`, `upstream.js`) |
+
+To update the dashboard right away, run the workflow on `main` from the Actions tab, or:
 
 ```bash
 gh workflow run 0-ov-ci-dash-fetch-upstream.yml --repo ravi9/llamacpp-ov-ci-dashboard
