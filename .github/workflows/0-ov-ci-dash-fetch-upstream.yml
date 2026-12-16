@@ -1,0 +1,57 @@
+name: "[OV CI Dashboard] Fetch upstream OV CI status"
+
+# Reads the OpenVINO CI runs of ggml-org/llama.cpp through the GitHub API,
+# updates the dashboard's upstream data (docs/0-ov-ci-dashboard/data/upstream.json)
+# and redeploys the Pages site. The built-in token is enough: the data is public.
+
+on:
+  schedule:
+    # Daily 5:00 AM PST (UTC-8) = 13:00 UTC.
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  fetch-upstream-ov-ci:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Check out the branch tip: a run queued behind the pages concurrency group
+      # must see data already pushed by the previous run.
+      - name: Checkout this repo
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Fetch upstream runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/0-ov-ci-dashboard/fetch_upstream.py
+
+      - name: Commit and push data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/0-ov-ci-dashboard/data/upstream.json
+          git commit -m "Update upstream OV CI data" || echo "no changes to commit"
+          git pull --rebase
+          git push
+
+      - name: Upload dashboard folder as Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/0-ov-ci-dashboard
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
